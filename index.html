@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Favorite Artist</title>
+
+  <style>
+    body {
+      background: radial-gradient(circle at center, red 65%, #400000 100%);
+      color: black;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    h1 {
+      margin-top: 40px;
+      animation: fadeIn 2s;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    p {
+      font-size: 18px;
+      width: 70%;
+      margin: 20px auto;
+      line-height: 1.6;
+    }
+
+    img {
+      width: 300px;
+      border-radius: 10px;
+      transition: opacity 0.5s ease;
+    }
+
+    button {
+      background-color: black;
+      color: red;
+      border: none;
+      padding: 12px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      margin: 20px 0 40px;
+    }
+
+    button:hover {
+      background-color: darkred;
+      color: white;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div>
+    <h1>The Weeknd</h1>
+
+    <!-- Image that will fade -->
+    <img id="artistImage" src="The-Weeknd.png" alt="The Weeknd">
+
+    <p id="description">
+      The Weeknd is my favorite artist because his music has a dark,
+      emotional vibe and tells powerful stories about love, fame,
+      and personal struggles.
+    </p>
+
+    <p>
+      He blends R&B, pop, and electronic music to create a unique sound.
+      His albums such as <strong>After Hours</strong>,
+      <strong>Starboy</strong>, and <strong>Dawn FM</strong>
+      have made him very popular.
+    </p>
+
+    <!-- Button to switch images and text -->
+    <button onclick="nextImage()">Click to see another image & info</button>
+  </div>
+
+  <script>
+    // Arrays for images and corresponding text
+    const images = ["The-Weeknd.png", "The-Weeknd.jpg"];
+    const texts = [
+      "The Weeknd is my favorite artist because his music has a dark, emotional vibe and tells powerful stories about love, fame, and personal struggles.",
+      "Fun Fact: The Weeknd has won multiple Grammy Awards and is known for his unique voice and artistic style."
+    ];
+
+    let currentIndex = 0;
+
+    function nextImage() {
+      const image = document.getElementById("artistImage");
+      const text = document.getElementById("description");
+
+      // Fade out image and text
+      image.style.opacity = 0;
+      text.style.opacity = 0;
+
+      // After fade duration, change image and text, then fade in
+      setTimeout(() => {
+        currentIndex = (currentIndex + 1) % images.length; // cycles through arrays
+        image.src = images[currentIndex];
+        text.innerHTML = texts[currentIndex];
+
+        image.style.opacity = 1;
+        text.style.opacity = 1;
+      }, 500);
+    }
+  </script>
+
+</body>
+</html>
